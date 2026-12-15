@@ -3,161 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manabi 学び | Kumpulan Aplikasi Belajar Bahasa Jepang</title>
+<title>Manabi 学び | Belajar Bahasa Jepang Sambil Bermain</title>
 <meta name="description" content="Kumpulan aplikasi belajar bahasa Jepang: karuta, kanji, dan latihan JLPT N5.">
-<meta name="theme-color" content="#101b33">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23c73a2e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#fff0f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23e0483d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#101b33;          /* ai-iro, indigo */
-  --bg-2:#16254a;
-  --ink:#eee9df;         /* washi */
-  --muted:#a9b0c2;
-  --line:rgba(238,233,223,.16);
-  --red:#d2453a;         /* beni */
-  --gold:#c4a460;        /* kin */
-  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
-  --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
-}
-@media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]){
-    --bg:#f3f1ec; --bg-2:#e9e5dc; --ink:#14213d; --muted:#515a70;
-    --line:rgba(20,33,61,.16); --red:#c13a2f; --gold:#8f7433;
-  }
-}
-:root[data-theme="light"]{
-  --bg:#f3f1ec; --bg-2:#e9e5dc; --ink:#14213d; --muted:#515a70;
-  --line:rgba(20,33,61,.16); --red:#c13a2f; --gold:#8f7433;
+  --bg:#fff0f2; --ink:#1f2a5c; --red:#e0483d; --yellow:#f5b83d; --teal:#2fa39a; --pink:#f7a8b8; --paper:#fffdf8;
+  --sans:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  background:var(--bg);color:var(--ink);font-family:var(--sans);
-  line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;
-  display:flex;flex-direction:column;
+  font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.7;
+  min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;
 }
-a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
 
-/* header */
-header{padding:1.5rem 0;border-bottom:1px solid var(--line)}
+header{padding:1.1rem 0}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
-.brand i{width:1.25rem;height:1.25rem;border-radius:50%;background:var(--red);flex:none}
-.brand b{font-family:var(--serif);font-size:1.25rem;font-weight:700;letter-spacing:.04em}
-.brand span{color:var(--muted);font-size:.9rem}
-nav{display:flex;align-items:center;gap:1.25rem;font-size:.95rem}
-nav a{text-decoration:none;color:var(--muted);padding:.25rem 0}
-nav a:hover{color:var(--ink)}
-.toggle{
-  background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer;
-  font:inherit;font-size:.85rem;padding:.3rem .8rem;border-radius:999px;
-}
-.toggle:hover{border-color:var(--gold)}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;font-weight:900;font-size:1.3rem}
+.brand i{width:1.4rem;height:1.4rem;border-radius:50%;background:var(--red);border:3px solid var(--ink)}
+nav a{text-decoration:none;color:inherit;font-weight:700;margin-left:1.4rem}
+nav a:hover{color:var(--red)}
 
 /* hero */
-.hero{padding:clamp(3rem,9vw,7rem) 0 clamp(3rem,7vw,5rem);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:2rem;align-items:center}
-.hero h1{
-  font-family:var(--serif);font-weight:800;line-height:1.2;
-  font-size:clamp(2.1rem,5.2vw,3.6rem);letter-spacing:.01em;max-width:15ch;
+.hero{
+  position:relative;padding:clamp(1.5rem,5vw,3.5rem) 0 clamp(3rem,7vw,5rem);
+  background-image:
+    radial-gradient(circle at 50% 100%,transparent 0 36%,rgba(31,42,92,.08) 37% 40%,transparent 41% 55%,rgba(31,42,92,.08) 56% 59%,transparent 60%);
+  background-size:72px 36px;
 }
-.hero p{margin-top:1.5rem;max-width:46ch;color:var(--muted);font-size:1.075rem}
-.hero .cta{margin-top:2.25rem;display:flex;flex-wrap:wrap;gap:.75rem}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.hero h1{font-weight:900;font-size:clamp(2.2rem,5.6vw,3.9rem);line-height:1.18;max-width:14ch}
+.hero p{margin-top:1.2rem;max-width:44ch;font-size:1.1rem;font-weight:500}
 .btn{
-  display:inline-block;text-decoration:none;font-weight:700;font-size:.98rem;
-  padding:.8rem 1.6rem;border-radius:2px;border:1px solid var(--red);
-  background:var(--red);color:#fff;transition:background .2s,border-color .2s;
+  display:inline-block;margin-top:2rem;text-decoration:none;font-weight:900;font-size:1.1rem;
+  color:#fff;background:var(--red);border:3px solid var(--ink);border-radius:999px;
+  padding:.8rem 2rem;box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s;
 }
-.btn:hover{background:transparent;color:var(--ink)}
-.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--gold)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
 
-.seal{position:relative;justify-self:center;width:min(320px,70vw);aspect-ratio:1}
-.seal .sun{position:absolute;inset:0;border-radius:50%;background:var(--red)}
-.seal .glyph{
-  position:absolute;inset:0;display:grid;place-items:center;
-  font-family:var(--serif);font-weight:800;color:#fff7ec;
-  font-size:clamp(7rem,17vw,11.5rem);line-height:1;
+/* mascot */
+.stage{position:relative;display:grid;justify-items:center;padding-top:5.5rem}
+.bubble{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(320px,92%);
+  background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:.7rem 1rem;
+  font-weight:700;font-size:.98rem;line-height:1.5;text-align:center;box-shadow:0 4px 0 var(--ink);
 }
-.seal .tate{
-  position:absolute;right:-1.5rem;top:50%;transform:translateY(-50%);
-  writing-mode:vertical-rl;font-family:var(--serif);font-size:1rem;
-  letter-spacing:.5em;color:var(--gold);
+.bubble::after{
+  content:"";position:absolute;left:50%;bottom:-13px;width:20px;height:20px;background:var(--paper);
+  border:3px solid var(--ink);border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg);
 }
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes sun{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
-.hero .wrap>div:first-child{animation:rise .8s ease both}
-.seal .sun{animation:sun 1s .15s ease both}
-.seal .glyph{animation:rise .9s .45s ease both}
+.mascot{background:none;border:0;cursor:pointer;width:min(300px,70vw);margin-top:1rem}
+.mascot svg{width:100%;height:auto;display:block;overflow:visible;animation:float 3.2s ease-in-out infinite}
+.mascot:active svg{transform:scale(.96)}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.arm{transform-box:fill-box;transform-origin:15% 90%;animation:wave 1.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes wave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(22deg)}}
 
-/* apps */
-section.apps{padding:clamp(2.5rem,6vw,4.5rem) 0;border-top:1px solid var(--line);background:var(--bg-2)}
-.head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
-.head h2{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:700}
-.head p{color:var(--muted);font-size:.95rem}
-.list{list-style:none;border-top:1px solid var(--line)}
-.app{
-  display:grid;grid-template-columns:5.5rem 1fr auto;gap:1.5rem;align-items:center;
-  padding:1.6rem .5rem;border-bottom:1px solid var(--line);
-  text-decoration:none;position:relative;transition:background .2s,padding .2s;
+/* games */
+.games{padding:clamp(2.5rem,6vw,4.5rem) 0;background:var(--paper);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}
+.games h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:900}
+.games .sub{margin:.3rem 0 2rem;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;list-style:none}
+.card{
+  display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;background:#fff;
+  border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);overflow:hidden;
+  transition:transform .15s,box-shadow .15s;
 }
-.app::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);
-  transform:scaleY(0);transition:transform .25s;
-}
-.app:hover,.app:focus-visible{background:rgba(238,233,223,.05);padding-left:1.25rem}
-.app:hover::before,.app:focus-visible::before{transform:scaleY(1)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .app:hover{background:rgba(20,33,61,.05)}}
-:root[data-theme="light"] .app:hover{background:rgba(20,33,61,.05)}
-.kanji{
-  font-family:var(--serif);font-weight:800;font-size:2.2rem;line-height:1;
-  width:5.5rem;height:5.5rem;display:grid;place-items:center;text-align:center;
-  border:1px solid var(--gold);color:var(--gold);
-}
-.kanji.sm{font-size:1.05rem;line-height:1.25}
-.app h3{font-family:var(--serif);font-size:1.4rem;font-weight:700;line-height:1.3}
-.app h3 small{font-family:var(--sans);font-weight:400;font-size:.9rem;color:var(--muted);margin-left:.6rem}
-.app p{color:var(--muted);margin-top:.3rem;max-width:56ch}
-.go{display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;font-size:.9rem}
-.go code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--gold);font-size:.85rem}
-.go span{font-weight:700}
-.app:hover .go span{color:var(--red)}
-.soon{opacity:.6;cursor:default}
-.soon:hover{background:none;padding-left:.5rem}
-.soon:hover::before{transform:scaleY(0)}
-.soon .kanji{border-style:dashed;color:var(--muted);border-color:var(--line)}
+.card:hover,.card:focus-visible{transform:translateY(-5px) rotate(-1deg);box-shadow:0 11px 0 var(--ink)}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.top{background:var(--c);border-bottom:3px solid var(--ink);display:grid;place-items:center;padding:1.4rem .5rem;min-height:9rem}
+.top b{font-family:var(--serif);font-weight:800;font-size:3.4rem;line-height:1.1;color:#fff;text-align:center;text-shadow:0 3px 0 rgba(31,42,92,.35)}
+.top b.sm{font-size:2.1rem}
+.body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.body h3{font-size:1.3rem;font-weight:900;line-height:1.3}
+.body p{font-size:.95rem;font-weight:500;flex:1}
+.play{margin-top:.5rem;align-self:flex-start;background:var(--ink);color:#fff;font-weight:900;font-size:.9rem;padding:.3rem 1rem;border-radius:999px}
+.card:hover .play{background:var(--red)}
+.card.soon{border-style:dashed;box-shadow:none;background:transparent;cursor:default}
+.card.soon:hover{transform:none;box-shadow:none}
+.card.soon .top{background:transparent;border-bottom-style:dashed}
+.card.soon .top b{color:var(--ink);opacity:.35;text-shadow:none}
+.card.soon .play{background:transparent;color:var(--ink);border:2px dashed var(--ink)}
 
-/* about */
-.about{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.about{padding:clamp(2.5rem,6vw,4rem) 0}
 .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
-.about h2{font-family:var(--serif);font-size:1.6rem;font-weight:700}
-.about p{color:var(--muted);margin-top:.75rem;max-width:48ch}
+.about h2{font-size:1.5rem;font-weight:900}
+.about p{margin-top:.5rem;font-weight:500;max-width:46ch}
 
-footer{margin-top:auto;border-top:1px solid var(--line);padding:1.75rem 0;color:var(--muted);font-size:.9rem}
-footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-footer a{text-decoration:none;border-bottom:1px solid var(--line)}
-footer a:hover{color:var(--ink)}
+footer{margin-top:auto;padding:1.5rem 0;font-weight:500;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a{color:inherit;font-weight:700}
 
 @media (max-width:760px){
-  header .wrap{flex-wrap:wrap}
-  .brand span{display:none}
   .hero .wrap{grid-template-columns:1fr}
-  .seal{order:-1;width:min(200px,55vw);justify-self:start;margin-bottom:1rem}
-  .seal .tate{display:none}
-  .app{grid-template-columns:4rem 1fr;gap:1rem}
-  .kanji{width:4rem;height:4rem;font-size:1.6rem}
-  .kanji.sm{font-size:.8rem}
-  .go{grid-column:2;align-items:flex-start;flex-direction:row;gap:.75rem}
   .about .wrap{grid-template-columns:1fr}
+  nav a{margin-left:1rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
 }
 </style>
 </head>
@@ -165,14 +119,8 @@ footer a:hover{color:var(--ink)}
 
 <header>
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Manabi, beranda">
-      <i aria-hidden="true"></i><b>Manabi 学び</b><span>Belajar bahasa Jepang</span>
-    </a>
-    <nav aria-label="Navigasi utama">
-      <a href="#aplikasi">Aplikasi</a>
-      <a href="#tentang">Tentang</a>
-      <button class="toggle" id="theme" type="button" aria-label="Ganti tema terang atau gelap">Ganti tema</button>
-    </nav>
+    <a class="brand" href="./" aria-label="Manabi, beranda"><i aria-hidden="true"></i>Manabi 学び</a>
+    <nav aria-label="Navigasi utama"><a href="#permainan">Permainan</a><a href="#tentang">Tentang</a></nav>
   </div>
 </header>
 
@@ -180,71 +128,72 @@ footer a:hover{color:var(--ink)}
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1>Belajar bahasa Jepang, satu langkah setiap hari.</h1>
-        <p>Kumpulan aplikasi latihan yang dibuat untuk belajar dari dasar: kartu karuta, kanji, dan soal JLPT N5 lengkap dengan audio. Pilih satu dan mulai berlatih.</p>
-        <div class="cta">
-          <a class="btn" href="#aplikasi">Pilih aplikasi</a>
-          <a class="btn ghost" href="#tentang">Tentang proyek</a>
-        </div>
+        <h1>Belajar bahasa Jepang jadi seperti bermain.</h1>
+        <p>Kartu karuta, latihan kanji, dan soal JLPT N5 dengan audio. Pilih satu permainan dan mulai berlatih bersama Nori-chan.</p>
+        <a class="btn" href="#permainan">Mulai belajar</a>
       </div>
-      <div class="seal" aria-hidden="true">
-        <div class="sun"></div>
-        <div class="glyph">学</div>
-        <div class="tate">日本語を学ぼう</div>
+
+      <div class="stage">
+        <div class="bubble" id="bubble" aria-live="polite">Halo! Ayo belajar hari ini. がんばろう！</div>
+        <button class="mascot" id="mascot" type="button" aria-label="Sapa Nori-chan, maskot onigiri">
+          <svg viewBox="0 0 220 210" role="img" aria-hidden="true">
+            <defs>
+              <clipPath id="body"><path id="bp" d="M100 18C128 18 186 118 186 152C186 182 160 192 100 192C40 192 14 182 14 152C14 118 72 18 100 18Z"/></clipPath>
+            </defs>
+            <ellipse cx="100" cy="199" rx="70" ry="7" fill="#1f2a5c" opacity=".15"/>
+            <use href="#bp" fill="#fffdf8"/>
+            <g clip-path="url(#body)">
+              <rect x="0" y="146" width="200" height="60" fill="#1f2a5c"/>
+              <rect x="0" y="62" width="200" height="17" fill="#e0483d"/>
+              <circle cx="100" cy="70.5" r="10" fill="#fffdf8"/>
+              <circle cx="100" cy="70.5" r="6" fill="#e0483d"/>
+            </g>
+            <path d="M150 70 L176 56 M150 72 L180 74" stroke="#e0483d" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <use href="#bp" fill="none" stroke="#1f2a5c" stroke-width="5" stroke-linejoin="round"/>
+            <ellipse class="eye" cx="76" cy="108" rx="6" ry="8" fill="#1f2a5c"/>
+            <ellipse class="eye" cx="124" cy="108" rx="6" ry="8" fill="#1f2a5c"/>
+            <ellipse cx="58" cy="126" rx="10" ry="6" fill="#f7a8b8"/>
+            <ellipse cx="142" cy="126" rx="10" ry="6" fill="#f7a8b8"/>
+            <path d="M90 122 Q100 134 110 122" stroke="#1f2a5c" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <path d="M14 140 Q-4 150 8 166" stroke="#1f2a5c" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <g class="arm"><path d="M184 136 Q214 130 210 96" stroke="#1f2a5c" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+          </svg>
+        </button>
       </div>
     </div>
   </section>
 
-  <section class="apps" id="aplikasi" aria-labelledby="judul-aplikasi">
+  <section class="games" id="permainan" aria-labelledby="judul-permainan">
     <div class="wrap">
-      <div class="head">
-        <h2 id="judul-aplikasi">Aplikasi belajar</h2>
-        <p>Setiap aplikasi berjalan langsung di browser, tanpa instalasi.</p>
-      </div>
+      <h2 id="judul-permainan">Pilih permainan</h2>
+      <p class="sub">Semua berjalan langsung di browser, tanpa instalasi.</p>
 
-      <ul class="list">
-        <!-- ===== TEMPLATE APLIKASI: salin satu <li> ini untuk menambah aplikasi baru =====
-        <li><a class="app" href="/nama-folder/">
-          <div class="kanji" aria-hidden="true">字</div>
-          <div><h3>Nama Aplikasi <small>Subjudul</small></h3><p>Deskripsi singkat.</p></div>
-          <div class="go"><code>/nama-folder/</code><span>Buka</span></div>
+      <ul class="grid">
+        <!-- ===== TEMPLATE: salin satu <li> ini untuk menambah aplikasi baru =====
+        <li><a class="card" style="--c:#2fa39a" href="nama-folder/" data-say="Kalimat Nori-chan saat kartu disorot.">
+          <div class="top"><b>字</b></div>
+          <div class="body"><h3>Nama Aplikasi</h3><p>Deskripsi singkat.</p><span class="play">Main</span></div>
         </a></li>
         ===== -->
 
-        <li><a class="app" href="karuta/">
-          <div class="kanji" aria-hidden="true">歌留多</div>
-          <div>
-            <h3>Karuta <small>かるた</small></h3>
-            <p>Permainan kartu untuk melatih membaca dan mengenali kata dengan cepat.</p>
-          </div>
-          <div class="go"><code>/karuta/</code><span>Buka</span></div>
+        <li><a class="card" style="--c:#e0483d" href="karuta/" data-say="Karuta! Cepat-cepatan cari kartunya. 頑張って！">
+          <div class="top"><b>歌留多</b></div>
+          <div class="body"><h3>Karuta</h3><p>Permainan kartu untuk melatih membaca dan mengenali kata dengan cepat.</p><span class="play">Main</span></div>
         </a></li>
 
-        <li><a class="app" href="kanji/">
-          <div class="kanji" aria-hidden="true">漢字</div>
-          <div>
-            <h3>Kanji <small>漢字</small></h3>
-            <p>Latihan kanji: bentuk, bacaan, dan arti, dari yang paling dasar.</p>
-          </div>
-          <div class="go"><code>/kanji/</code><span>Buka</span></div>
+        <li><a class="card" style="--c:#2fa39a" href="kanji/" data-say="Kanji sedikit demi sedikit pasti hafal. 漢字、がんばろう！">
+          <div class="top"><b>漢字</b></div>
+          <div class="body"><h3>Kanji</h3><p>Latihan kanji: bentuk, bacaan, dan arti, dari yang paling dasar.</p><span class="play">Main</span></div>
         </a></li>
 
-        <li><a class="app" href="ookina-kitai/">
-          <div class="kanji sm" aria-hidden="true">大きな<br>期待</div>
-          <div>
-            <h3>Ookina Kitai <small>JLPT N5</small></h3>
-            <p>Latihan soal JLPT N5 dengan audio, lima stage, dan menu Kanji Mirip.</p>
-          </div>
-          <div class="go"><code>/ookina-kitai/</code><span>Buka</span></div>
+        <li><a class="card" style="--c:#f5b83d" href="ookina-kitai/" data-say="Siap uji kemampuan JLPT N5? 大きな期待！">
+          <div class="top"><b class="sm">大きな<br>期待</b></div>
+          <div class="body"><h3>Ookina Kitai</h3><p>Latihan soal JLPT N5 dengan audio, lima stage, dan menu Kanji Mirip.</p><span class="play">Main</span></div>
         </a></li>
 
-        <li><div class="app soon" aria-disabled="true">
-          <div class="kanji" aria-hidden="true">新</div>
-          <div>
-            <h3>Aplikasi berikutnya</h3>
-            <p>Sedang disiapkan. Daftar ini akan bertambah.</p>
-          </div>
-          <div class="go"><span>Segera hadir</span></div>
+        <li><div class="card soon" data-say="Permainan baru sedang disiapkan. 楽しみ！">
+          <div class="top"><b>新</b></div>
+          <div class="body"><h3>Segera hadir</h3><p>Aplikasi berikutnya sedang disiapkan.</p><span class="play">Tunggu ya</span></div>
         </div></li>
       </ul>
     </div>
@@ -253,12 +202,12 @@ footer a:hover{color:var(--ink)}
   <section class="about" id="tentang" aria-labelledby="judul-tentang">
     <div class="wrap">
       <div>
-        <h2 id="judul-tentang">Tentang proyek</h2>
-        <p>Manabi (学び) berarti belajar. Proyek ini mengumpulkan aplikasi latihan yang dibuat selama belajar bahasa Jepang dari nol, mengikuti urutan materi buku Minna no Nihongo.</p>
+        <h2 id="judul-tentang">Tentang Manabi</h2>
+        <p>Manabi (学び) berarti belajar. Proyek ini mengumpulkan aplikasi latihan yang dibuat selama belajar bahasa Jepang dari nol.</p>
       </div>
       <div>
-        <h2>Cara belajar</h2>
-        <p>Berlatihlah sedikit tetapi rutin. Mulai dari karuta untuk mengenal kata, lanjut ke kanji, lalu uji kemampuan dengan soal JLPT N5.</p>
+        <h2>Kenalan dengan Nori-chan</h2>
+        <p>Nori-chan adalah onigiri pemberi semangat. Klik dia atau sorot sebuah permainan, dan dia akan menyapa.</p>
       </div>
     </div>
   </section>
@@ -275,14 +224,22 @@ footer a:hover{color:var(--ink)}
 <script>
 (function(){
   document.getElementById("year").textContent = new Date().getFullYear();
-  var root = document.documentElement, btn = document.getElementById("theme");
-  try{ var saved = localStorage.getItem("manabi-theme"); if(saved) root.setAttribute("data-theme", saved); }catch(e){}
-  btn.addEventListener("click", function(){
-    var dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme")==="dark"
-      : !window.matchMedia("(prefers-color-scheme: light)").matches;
-    var next = dark ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try{ localStorage.setItem("manabi-theme", next); }catch(e){}
+  var bubble = document.getElementById("bubble"), mascot = document.getElementById("mascot");
+  var lines = [
+    "Halo! Ayo belajar hari ini. がんばろう！",
+    "Sedikit tapi rutin lebih baik daripada lama tapi jarang.",
+    "Salah itu wajar. Ulangi lagi, pasti ingat!",
+    "Sudah makan? Belajar lebih enak kalau kenyang. いただきます！",
+    "Hebat! Satu kata baru setiap hari sudah cukup."
+  ], i = 0, idle = lines[0];
+  function say(t){ bubble.textContent = t; }
+  mascot.addEventListener("click", function(){ i = (i + 1) % lines.length; idle = lines[i]; say(idle); });
+  document.querySelectorAll("[data-say]").forEach(function(el){
+    var t = el.getAttribute("data-say");
+    el.addEventListener("mouseenter", function(){ say(t); });
+    el.addEventListener("focus", function(){ say(t); });
+    el.addEventListener("mouseleave", function(){ say(idle); });
+    el.addEventListener("blur", function(){ say(idle); });
   });
 })();
 </script>
