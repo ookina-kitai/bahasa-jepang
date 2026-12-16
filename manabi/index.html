@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>学び — Manabi · Latihan N4.5</title>
+<meta name="description" content="学び (Manabi): aplikasi latihan bahasa Jepang level N4.5 — 431 soal dalam 26 tangga: kanji, kosakata, tata bahasa, membaca, menyimak, bentuk kata kerja, posisi, adverbia, memberi-menerima, dan permintaan. Belajar dari kesalahan, bukan dari hafalan.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eaf6ff">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="ombak"></div>
+<i class="daun" style="left:12%"></i><i class="daun" style="left:48%;animation-delay:-4s"></i><i class="daun" style="left:83%;animation-delay:-7s"></i>
+
+<main>
+  <header>
+    <div class="maskot" role="img" aria-label="Logo 学び — Manabi">
+      <img src="assets/logo.png" alt="" width="92" height="92">
+    </div>
+    <div class="judul">
+      <h1><span>学</span>び<small>漢字・語彙・文法・読解・聴解・会話 · N4.5</small></h1>
+      <span id="gelembung" aria-live="polite"></span>
+    </div>
+    <span id="info"></span>
+    <button id="tema" aria-label="Ganti tema terang atau malam">🌙</button>
+    <button id="menu" aria-label="Kembali ke menu">☰</button>
+  </header>
+
+  <div class="papan">
+    <div class="soal">
+      <div class="kotak utama">
+        <b id="labelSoal">Soal</b>
+        <span id="kata" lang="ja"></span>
+      </div>
+      <div class="kotak" id="kartuBantuan" hidden></div>
+    </div>
+    <div id="jejak" aria-label="Kemajuan ronde"></div>
+    <div id="tori"></div>
+  </div>
+</main>
+
+<section id="awal">
+  <div class="atas">
+    <div class="maskot" role="img" aria-label="Logo 学び — Manabi">
+      <img src="assets/logo.png" alt="" width="76" height="76">
+    </div>
+    <div>
+      <h1><span>学</span>び<small>漢字・語彙・文法・読解・聴解・会話 · N4.5</small></h1>
+      <p class="sub">Manabi — belajar bahasa Jepang setahap demi setahap.</p>
+      <p class="sub merah">Bukan cuma tahu jawabannya, tapi tahu kenapa.</p>
+    </div>
+  </div>
+
+  <button class="aksi besar" id="lanjut"></button>
+
+  <div class="pilih">
+    <div class="kepala"><span id="geser">Pilih tangga latihan</span><span id="lulusinfo"></span></div>
+    <div class="rel"><button id="kiri" aria-label="Stage sebelumnya">‹</button><div id="peta"></div><button id="kanan" aria-label="Stage berikutnya">›</button></div>
+  </div>
+
+  <div class="latih">
+    <button id="lemah" hidden></button>
+    <button id="campur" hidden></button>
+  </div>
+  <button class="aksi besar biru" id="ujian">⏱ 腕だめし · Ujian Kilat<small id="ujianInfo">20 soal acak, waktu 15 menit</small></button>
+  <div class="latih">
+    <button id="ketik">⌨ 書き取り<small id="ketikInfo">Jawab dengan menulis, bukan memilih</small></button>
+    <button id="statistik">📊 Statistik<small>Rincian hafalan & kesalahan</small></button>
+    <button id="buku">📖 単語帳<small id="bukuInfo">Kosakata yang sudah kamu kuasai</small></button>
+  </div>
+
+  <details class="cara">
+    <summary>Cara bermain</summary>
+    <ol>
+      <li>Ada 26 tangga: baca kanji, tulis kanji, pilih kata, tata bahasa, baca teks, menyimak, susun kalimat, kata searti, respon percakapan, kata serapan, bentuk kata kerja, lawan kata, kata bantu hitung, kata kerja intransitif/transitif, pemakaian kata, lengkapi teks, cari informasi, kata sambung, kata penunjuk, bentuk "bisa", bentuk pasif, posisi dan arah, adverbia, memberi & menerima, akhiran & kesan, serta minta & mengajak. Jawab satu soal per layar.</li>
+      <li>Setiap jawaban langsung dibuka panel penjelasan: kalimat lengkap, romaji, arti, alasan, dan daftar kosakata. Tekan 🔊 untuk mendengar, 🐢 untuk memperlambat suara (menyimak memakai suara bahasa Jepang dari perangkatmu).</li>
+      <li>Di tangga <b>Susun Kalimat</b>, ketuk potongan kata berurutan; ketuk lagi potongan di kotak jawaban untuk mengembalikannya. Lalu tekan ✓ Periksa.</li>
+      <li>Pada soal rumpang, bagian yang harus diisi ditandai <b>kotak bergaris putus-putus</b>. Setelah kamu menjawab, kotak itu langsung terisi jawabanmu — hijau kalau tepat, merah kalau belum — jadi kelihatan bagian mana yang dinilai.</li>
+      <li>Jawab benar 80% untuk naik tangga. Bintang ⭐⭐⭐ kalau sempurna, ⭐⭐ kalau salah paling banyak 2. Kosakata dari soal tersimpan di 単語帳.</li>
+      <li>Soal yang salah masuk antrean <b>復習</b>. Latih lagi lewat tombol 復習 atau tombol 🎲 Campur.</li>
+      <li><b>Ujian Kilat</b> memberi 20 soal acak dengan batas waktu 15 menit. Hasilnya tidak memengaruhi bintang tangga, tetapi kesalahannya masuk 復習.</li>
+      <li>Setiap hari kamu menjawab benar minimal satu soal, runtun 🔥 harian bertambah. Lihat di kepala daftar tangga dan di <b>Statistik</b>. Di Statistik kamu juga bisa menentukan <b>target harian</b> (berapa soal benar per hari) dan melihat seberapa dekat kamu hari ini.</li>
+      <li>Tombol ⌨ <b>書き取り</b> mengaktifkan mode menulis: jawab dengan mengetik, bukan memilih. Berlaku untuk soal yang jawabannya kana pendek. Ada papan kana kalau perangkatmu tidak punya IME Jepang; spasi, tanda baca, dan hiragana/katakana tidak dibedakan.</li>
+      <li>Tombol 🌙 mengganti tema terang/malam. Tombol 📊 <b>Statistik</b> menampilkan rincian pernah benar, hafal, dan soal yang perlu 復習 di tiap tangga. Semua progres tersimpan di browser ini.</li>
+    </ol>
+  </details>
+</section>
+
+<section id="bukuPanel" hidden>
+  <div class="bukuAtas">
+    <h2>単語帳</h2>
+    <button id="tutupBuku" class="bulat" aria-label="Tutup">✕</button>
+  </div>
+  <input id="cari" type="search" placeholder="Cari kanji, kana, atau arti…" autocomplete="off">
+  <p class="muted kecil" id="bukuJumlah"></p>
+  <div id="daftarKata"></div>
+</section>
+
+<section id="statPanel" hidden>
+  <div class="bukuAtas">
+    <h2>📊 Statistik</h2>
+    <button id="tutupStat" class="bulat" aria-label="Tutup">✕</button>
+  </div>
+  <div id="isiStat"></div>
+</section>
+
+<aside id="jelas" aria-live="polite"></aside>
+
+<script src="assets/data.js"></script>
+<script src="assets/data-tambahan.js"></script>
+<script src="assets/data-tambahan2.js"></script>
+<script src="assets/data-tambahan3.js"></script>
+<script src="assets/data-tambahan4.js"></script>
+<script src="assets/data-baru.js"></script>
+<script src="assets/data-tambahan5.js"></script>
+<script src="assets/data-baru2.js"></script>
+<script src="assets/data-baru3.js"></script>
+<script src="assets/data-baru4.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
