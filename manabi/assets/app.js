@@ -333,6 +333,7 @@ function petunjukSoal(q) {
 
 /* ---------- render ---------- */
 function soal() {
+  document.querySelectorAll(".papan, .soal, #tori").forEach(el => el.scrollTop = 0);
   const q = ronde[n];
   terkunci = false;
   $("jelas").className = "";
@@ -1125,3 +1126,22 @@ muat();
 ketikAktif = !!S.ketik;
 pasangTema(S.tema);
 peta();
+
+
+// tombol "↓ Pilihan jawaban": muncul selama pilihan terbawah belum terlihat (teks soal panjang)
+(function () {
+  const btn = document.getElementById("keBawah"), tori = document.getElementById("tori"),
+    papan = document.querySelector(".papan"), soalEl = document.querySelector(".soal");
+  if (!btn || !tori || !papan) return;
+  const atur = () => {
+    const awal = document.getElementById("awal"), jelas = document.getElementById("jelas");
+    const dasar = tori.lastElementChild ? tori.lastElementChild.getBoundingClientRect().bottom : 0;
+    const batas = Math.min(papan.getBoundingClientRect().bottom, innerHeight - 40);
+    const sembunyi = !awal.hidden || jelas.classList.contains("buka") || !tori.firstElementChild || dasar <= batas + 4;
+    if (btn.hidden !== sembunyi) btn.hidden = sembunyi;
+  };
+  [papan, soalEl, tori].forEach(el => el && el.addEventListener("scroll", atur, { passive: true }));
+  addEventListener("resize", atur);
+  new MutationObserver(atur).observe(document.body, { attributes: true, subtree: true, childList: true, attributeFilter: ["class", "hidden"] });
+  btn.onclick = () => tori.scrollIntoView({ behavior: "smooth", block: "start" });
+})();
